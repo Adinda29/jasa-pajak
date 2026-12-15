@@ -322,7 +322,7 @@ async function load(){
     const j=await r.json();
     if(!j.ok){if(j.error==='pin')showPin('PIN salah');else banner('Gagal memuat data: '+j.error);return}
     orders=j.orders||[];fees=j.fees||[];ready=true;cache();banner('');render();
-  }catch(e){banner(ready?'Tidak terhubung. Menampilkan data terakhir.':'Tidak bisa terhubung ke Google Sheets.');console.error(e)}
+  }catch(e){console.error(e);if(ready)banner('Tidak terhubung. Menampilkan data terakhir.');else{banner('');showPin('Tidak bisa terhubung. Cek URL Web App dan pengaturan deploy.')}}
   finally{busy=false;$('refBtn').classList.remove('spin')}
 }
 function showPin(err){
